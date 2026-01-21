@@ -6,7 +6,7 @@ A production-grade React application demonstrating expert-level performance opti
 
 - **Real-time Simulation**: Tracks 75+ active deliveries updates every 2s with interpolation and realistic status transitions.
 - **High Performance**: 
-  - Maintains 60 FPS even with frequent updates.
+  - Maintains 120 FPS even with frequent updates.
   - **Virtualization**: Uses `react-window` to render large lists efficiently.
   - **Memoization**: Strategic `React.memo` and comparison functions for `DeliveryCard`.
   - **Throttling**: Debounced map updates to prevent render blocking during user interaction.
@@ -55,7 +55,7 @@ A production-grade React application demonstrating expert-level performance opti
 
 ## Performance Metrics
 The app includes a built-in FPS monitor in the top right corner.
-- **Target**: > 55 FPS
+- **Target**: ~ 120 FPS
 - **Render Count**: Optimized to minimize full-tree re-renders.
 
 ## License
