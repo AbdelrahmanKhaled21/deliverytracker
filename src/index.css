@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* Custom theme tokens - Tailwind v4 uses CSS-first configuration */
+@theme {
+  --color-background-primary: #0a0a0a;
+  --color-background-secondary: #1a1a1a;
+  --color-border-subtle: #2a2a2a;
+  --color-text-primary: #e5e5e5;
+  --color-text-secondary: #a1a1a1;
+  --color-accent-blue: #3b82f6;
+  --color-status-pending: #f59e0b;
+  --color-status-picked_up: #3b82f6;
+  --color-status-in_transit: #8b5cf6;
+  --color-status-delivered: #10b981;
+  --color-status-cancelled: #ef4444;
+}
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #e5e5e5;
+  background-color: #0a0a0a;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Custom Scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Marker animations */
+@keyframes markerPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Remove default Leaflet icon background */
+.custom-marker-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Smooth entry animation for markers */
+.marker-container {
+  animation: markerEnter 0.3s ease-out;
+}
+
+@keyframes markerEnter {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Custom Leaflet popup styling */
+.leaflet-popup-content-wrapper {
+  background: #1a1a1a;
+  color: #e5e5e5;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+}
+
+.leaflet-popup-tip {
+  background: #1a1a1a;
+}
+
+/* Tailwind v4 animate-in utilities */
+@keyframes slideInFromBottom {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation-duration: 0.3s;
+  animation-fill-mode: both;
+}
+
+.slide-in-from-bottom-5 {
+  animation-name: slideInFromBottom;
+}
